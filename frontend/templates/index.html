@@ -3,13 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greenmart Frontend</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <title>Inventory Dashboard</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 <body>
-    <h1>Welcome to Greenmart!</h1>
-    <button id="api-btn">Test API</button>
-    <div id="api-result"></div>
-    <script src="/static/app.js"></script>
+    <div class="sidebar">
+        <div class="sidebar-header">INVENTORY360</div>
+        <ul class="sidebar-menu">
+            <li class="active"><i class="fa fa-home"></i> Home</li>
+            <li><i class="fa fa-cash-register"></i> Sell</li>
+            <li><i class="fa fa-chart-line"></i> Reporting</li>
+            <li><i class="fa fa-box"></i> Catalog</li>
+            <li><i class="fa fa-warehouse"></i> Inventory</li>
+            <li><i class="fa fa-users"></i> Customers</li>
+            <li><i class="fa fa-cog"></i> Setup</li>
+        </ul>
+        <div class="sidebar-user">
+            <div class="user-avatar"><i class="fa fa-user"></i></div>
+            <div class="user-name">Sasha Merkel</div>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h1>Hi, here’s what’s happening<br>in your stores</h1>
+            <div class="dashboard-filters">
+                <button>Today</button>
+                <button>This Week</button>
+                <button>This Month</button>
+                <button>All Outlets</button>
+            </div>
+        </div>
+        <div class="dashboard-grid">
+            <div class="dashboard-card sales-summary">
+                <div class="card-title">This month your stores have sold</div>
+                <div class="card-value" id="sales-value">$8619.86</div>
+                <div class="card-desc">That’s $1,750.24 more than this time last month!</div>
+                <canvas id="sales-chart" height="60"></canvas>
+                <div class="card-metrics">
+                    <div>Average Sale Value <span>$48.68</span></div>
+                    <div>Average Items per Sale <span>2.8</span></div>
+                </div>
+            </div>
+            <div class="dashboard-card sales-this-month">
+                <div class="card-title">Your Sales this Month</div>
+                <canvas id="month-chart" height="60"></canvas>
+                <div class="card-metrics-row">
+                    <div>
+                        <div class="metric-label">Your Sales Targets</div>
+                        <div class="metric-value">$800.80</div>
+                    </div>
+                    <div>
+                        <div class="metric-label">Average Sales Targets</div>
+                        <div class="metric-value">$61.34</div>
+                    </div>
+                    <div>
+                        <div class="metric-label">Average Items per Sale</div>
+                        <div class="metric-value">8</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card transfer">
+                <div class="card-title">Transfer</div>
+                <div class="transfer-info">
+                    <div class="transfer-item">BeatsStudio Pro <span>20pcs</span></div>
+                    <div class="transfer-meta">Texas warehouse → IT Dept.</div>
+                </div>
+                <button class="view-btn">VIEW TRANSFER</button>
+            </div>
+            <div class="dashboard-card purchase-orders">
+                <div class="card-title">Purchase Orders</div>
+                <div class="purchase-info">You have 6 dispatched orders waiting to be received</div>
+                <button class="view-btn">VIEW DISPATCHED ORDERS</button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/dashboard.js"></script>
 </body>
 </html>
